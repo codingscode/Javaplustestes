@@ -6,14 +6,11 @@ import java.time.format.DateTimeFormatter;
 
 
 public class Tut001 {
-
-
 	
 	public static void main(String[] args) {
 		long startTime = System.nanoTime();
 
 		//
-        
         LocalDateTime momento = LocalDateTime.of(2023,10,16,12,23,05,200);
 
 		System.out.println(momento);
@@ -22,7 +19,8 @@ public class Tut001 {
 		DateTimeFormatter formatador = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss.SSS");
 
 		System.out.println(momento.format(formatador));
-			
+		System.out.println(formatador.format(momento));
+		
         
 		System.out.println("--------------------------");
 
@@ -40,8 +38,9 @@ public class Tut001 {
 /*
 2023-10-16T12:23:05.000000200
 2023/10/16 12:23:05.000
+2023/10/16 12:23:05.000
 --------------------------
-tempo execução em ns: 45325538
+tempo execução em ns: 12824862
 
 
 
