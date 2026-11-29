@@ -1,8 +1,8 @@
 
 package programa;
 
+import java.time.Duration;
 import java.time.LocalDateTime;
-import java.time.Period;
 import java.time.format.DateTimeFormatter;
 
 
@@ -11,25 +11,33 @@ public class Tut001 {
 	public static void main(String[] args) {
 		long startTime = System.nanoTime();
 		
-		// formatador ano/mes/dia hora:minuto:segundo:nanosegundos
+		// formatador ano/mes/dia hora:minuto:segundo:milisegundos
 		DateTimeFormatter formatador = 
-				DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS");
+				DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss.SSS");
 		        
-		LocalDateTime momento1 = LocalDateTime.parse("08/10/2011 12:23:05.200", formatador);
+		LocalDateTime momento1 = 
+				LocalDateTime.parse("2023/10/16 12:23:05.200", formatador);
 
-		LocalDateTime momento2 = LocalDateTime.parse("19/04/2023 17:42:37.543", formatador);
+		LocalDateTime momento2 = 
+				LocalDateTime.parse("2023/10/17 17:42:37.543", formatador);
 		        
-		Period diferenca = Period.between(momento1.toLocalDate(), momento2.toLocalDate());
-				
+		Duration diferenca = Duration.between(momento1, momento2);
+		
 
 		System.out.println(momento1);
 		System.out.println(momento2);
 		                
 		System.out.println(diferenca);
+				
+		// segundos totais
+		System.out.println(diferenca.getSeconds());
+		        
+		// minutos totais
+		System.out.println(diferenca.toMinutes());
+		        
+		// horas totais
+		System.out.println(diferenca.toHours());
 
-		System.out.println(diferenca.getYears());
-		System.out.println(diferenca.getMonths());
-		System.out.println(diferenca.getDays());
 
 		System.out.println("--------------------------");
 		// Your code here
@@ -44,17 +52,14 @@ public class Tut001 {
 }
 
 /*
-2011-10-08T12:23:05.200
-2023-04-19T17:42:37.543
-P11Y6M11D
-11
-6
-11
+2023-10-16T12:23:05.200
+2023-10-17T17:42:37.543
+PT29H19M32.343S
+105572
+1759
+29
 --------------------------
-tempo execução em ns: 17559488
-
-
-
+tempo execução em ns: 17062243
 
 
 
