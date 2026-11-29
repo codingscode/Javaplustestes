@@ -6,8 +6,6 @@ import java.time.format.DateTimeFormatter;
 
 
 public class Tut001 {
-
-
 	
 	public static void main(String[] args) {
 		long startTime = System.nanoTime();
@@ -45,7 +43,11 @@ tempo execução em ns: 50660104
 
 
 
-
+// formatador ano/mes/dia hora:minuto:segundo:nanosegundos
+DateTimeFormatter formatador = 
+	DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS");
+		
+LocalDateTime momento = LocalDateTime.parse("12/10/2023 14:37:52.123", formatador);
  
  
 */

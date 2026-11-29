@@ -13,7 +13,7 @@ public class Tut001 {
 	public static void main(String[] args) {
 		long startTime = System.nanoTime();
 
-		// formatador ano/mes/dia hora:minuto:segundo:milisegundos
+		// formatador ano/mes/dia hora:minuto:segundo:nanosegundos
 		DateTimeFormatter formatador = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss.SSS");
         
         LocalDateTime momento1 = LocalDateTime.parse("2023-10-16T12:23:05.200");
