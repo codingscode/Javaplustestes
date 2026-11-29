@@ -1,8 +1,8 @@
 
 package programa;
 
-import java.time.Duration;
 import java.time.LocalDateTime;
+import java.time.Period;
 import java.time.format.DateTimeFormatter;
 
 
@@ -15,23 +15,21 @@ public class Tut001 {
 		DateTimeFormatter formatador = 
 				DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS");
 		        
-		LocalDateTime momento1 = LocalDateTime.parse("16/10/2023 12:23:05.200", formatador);
+		LocalDateTime momento1 = LocalDateTime.parse("08/10/2011 12:23:05.200", formatador);
 
-		LocalDateTime momento2 = LocalDateTime.parse("17/10/2023 17:42:37.543", formatador);
+		LocalDateTime momento2 = LocalDateTime.parse("19/04/2023 17:42:37.543", formatador);
 		        
-		Duration diferenca = Duration.between(momento1, momento2);
+		Period diferenca = Period.between(momento1.toLocalDate(), momento2.toLocalDate());
 				
 
-		System.out.println(momento1.format(formatador));
-		System.out.println(momento2.format(formatador));
+		System.out.println(momento1);
+		System.out.println(momento2);
 		                
 		System.out.println(diferenca);
-				
-		System.out.println(diferenca.toHours());
-		System.out.println(diferenca.toMinutesPart());
-		System.out.println(diferenca.toSecondsPart());
-		System.out.println(diferenca.toMillisPart());
-		
+
+		System.out.println(diferenca.getYears());
+		System.out.println(diferenca.getMonths());
+		System.out.println(diferenca.getDays());
 
 		System.out.println("--------------------------");
 		// Your code here
@@ -46,15 +44,15 @@ public class Tut001 {
 }
 
 /*
-2023/10/16 12:23:05.200
-2023/10/17 17:42:37.543
-PT29H19M32.343S
-29
-19
-32
-343
+2011-10-08T12:23:05.200
+2023-04-19T17:42:37.543
+P11Y6M11D
+11
+6
+11
 --------------------------
-tempo execução em ns: 17547554
+tempo execução em ns: 17559488
+
 
 
 
