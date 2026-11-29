@@ -5,8 +5,6 @@ import java.time.LocalDateTime;
 
 
 public class Tut001 {
-
-
 	
 	public static void main(String[] args) {
 		long startTime = System.nanoTime();
@@ -36,6 +34,11 @@ public class Tut001 {
 }
 
 /*
+2026-11-28T21:29:15.370362686
+370
+370362686
+--------------------------
+tempo execução em ns: 29654109
 
 
 

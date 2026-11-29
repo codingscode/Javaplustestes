@@ -1,16 +1,21 @@
 
 package programa;
 
+import java.time.LocalDateTime;
+
 public class Tut001 {
 
 	public static void main(String[] args) {
 		long startTime = System.nanoTime();
 		
 		
+		LocalDateTime agora = LocalDateTime.now();
+
+		System.out.println(agora);
 		
-		
-        
-		
+		// milisegundos, nanosegundos
+		System.out.println(agora.getNano()/1000000);
+		System.out.println(agora.getNano());
 
 		System.out.println("--------------------------");
 		// Your code here
@@ -25,6 +30,11 @@ public class Tut001 {
 }
 
 /*
+2026-11-28T21:29:15.370362686
+370
+370362686
+--------------------------
+tempo execução em ns: 29654109
 
 
 
