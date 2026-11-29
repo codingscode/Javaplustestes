@@ -9,16 +9,17 @@ public class Tut001 {
 	public static void main(String[] args) {
 		long startTime = System.nanoTime();
 		
+		// formatador ano/mes/dia hora:minuto:segundo:milisegundos
+		DateTimeFormatter formatador = 
+				DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS");
 		
-		LocalDateTime momento = LocalDateTime.of(2023,10,16,12,23,05,200);
+		LocalDateTime momento = LocalDateTime.parse("12/10/2023 14:37:52.123", formatador);
 
 		System.out.println(momento);
 		
-		// formatador ano/mes/dia hora:minuto:segundo:nanosegundos
-		DateTimeFormatter formatador = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss.SSS");
 
 		System.out.println(momento.format(formatador));
-        System.out.println(formatador.format(momento));
+		System.out.println(formatador.format(momento));
 		
 
 		System.out.println("--------------------------");
@@ -34,11 +35,11 @@ public class Tut001 {
 }
 
 /*
-2023-10-16T12:23:05.000000200
-2023/10/16 12:23:05.000
-2023/10/16 12:23:05.000
+2023-10-12T14:37:52.123
+12/10/2023 14:37:52.123
+12/10/2023 14:37:52.123
 --------------------------
-tempo execução em ns: 12824862
+tempo execução em ns: 17183198
 
 
 
