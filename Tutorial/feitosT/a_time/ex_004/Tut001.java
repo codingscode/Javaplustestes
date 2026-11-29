@@ -6,15 +6,12 @@ import java.time.format.DateTimeFormatter;
 
 
 public class Tut001 {
-
-
 	
 	public static void main(String[] args) {
 		long startTime = System.nanoTime();
 
 		//
-        
-        LocalDateTime agora = LocalDateTime.now();
+		LocalDateTime agora = LocalDateTime.now();
 
 		System.out.println(agora);
 		
@@ -23,9 +20,7 @@ public class Tut001 {
 
 		System.out.println(agora.format(formatador));
 		
-		
-		
-		
+		System.out.println(formatador.format(agora)); // melhor
 		
         
 		System.out.println("--------------------------");
@@ -42,10 +37,11 @@ public class Tut001 {
 }
 
 /*
-2026-11-24T12:35:26.532612258
-2026/11/24 12:35:26.532
+2026-11-28T21:45:49.485239397
+2026/11/28 21:45:49.485
+2026/11/28 21:45:49.485
 --------------------------
-tempo execução em ns: 77549043
+tempo execução em ns: 34617753
 
 
 

@@ -2,6 +2,7 @@
 package programa;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Tut001 {
 
@@ -13,12 +14,13 @@ public class Tut001 {
 
 		System.out.println(agora);
 		
-		// milisegundos desde 1/1/1970
-		System.out.println(System.currentTimeMillis());
-		
-		// anos desde 1/1/1970
-		System.out.println(System.currentTimeMillis()/(1000*60*60*24*365.25));
+		// formatador ano/mes/dia hora:minuto:segundo:milisegundos
+		DateTimeFormatter formatador =
+				DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss.SSS");
 
+		System.out.println(agora.format(formatador));
+		
+		System.out.println(formatador.format(agora));
 		
 
 		System.out.println("--------------------------");
@@ -34,11 +36,11 @@ public class Tut001 {
 }
 
 /*
-2026-11-28T21:34:06.626139528
-1795912446626
-56.90903131499227
+2026-11-28T21:45:49.485239397
+2026/11/28 21:45:49.485
+2026/11/28 21:45:49.485
 --------------------------
-tempo execução em ns: 30772174
+tempo execução em ns: 34617753
 
 
 
