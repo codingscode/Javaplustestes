@@ -23,10 +23,6 @@ public class Tut001 {
 		// anos desde 1/1/1970
 		System.out.println(System.currentTimeMillis()/(1000*60*60*24*365.25));
 		
-		
-		
-		
-		
         
 		System.out.println("--------------------------");
 
