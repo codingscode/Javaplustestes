@@ -1,38 +1,26 @@
 
 package programa;
 
+import java.text.ParseException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 
 public class Tut001 {
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws ParseException {
 		long startTime = System.nanoTime();
 		
 				        
 		// formatador ano/mes/dia hora:minuto:segundo:milisegundos
-		DateTimeFormatter formatador = 
-				DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss.SSS");
+		DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS");
 		        
-		LocalDateTime momento1 = 
-				LocalDateTime.parse("2023/10/16 12:23:05.200", formatador);
-		LocalDateTime momento2 = 
-				LocalDateTime.parse("2023/10/18 08:42:31.580", formatador);
-		LocalDateTime momento3 = 
-				LocalDateTime.parse("2023/10/16 12:23:05.200", formatador);
+		LocalDateTime momento1 = LocalDateTime.parse("16/10/2023 12:23:05.200", formatador);
+		LocalDateTime momento2 = LocalDateTime.parse("18/10/2023 08:42:31.580", formatador);
 		        
-		System.out.println(momento1);
-				
-		System.out.println(momento2);
-		        
-		// antes
-		System.out.println(momento1.isAfter(momento2));
-		// depois
-		System.out.println(momento1.isBefore(momento2));
-		// igual
-		System.out.println(momento1.isEqual(momento3));
-		
+		System.out.println(momento1.format(formatador));
+		System.out.println(momento2.format(formatador));
+        
 
 		System.out.println("--------------------------");
 		// Your code here
@@ -47,20 +35,10 @@ public class Tut001 {
 }
 
 /*
-2023-10-16T12:23:05.200
-2023-10-18T08:42:31.580
-false
-true
-true
+16/10/2023 12:23:05.200
+18/10/2023 08:42:31.580
 --------------------------
-tempo execução em ns: 17324117
-
-
-
-
-
-
-
+tempo execução em ns: 16870924
 
 
 

@@ -19,9 +19,9 @@ public class Tut001 {
         LocalDateTime momento2 = LocalDateTime.parse("2023/10/18 08:42:31.580", formatador);
         
         
-		System.out.println(momento1.format(formatador));
+		System.out.println(formatador.format(momento1));
 		
-		System.out.println(momento2.format(formatador));
+		System.out.println(formatador.format(momento2));
         
         
 		System.out.println("--------------------------");
