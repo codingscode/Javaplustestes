@@ -19,8 +19,8 @@ public class Tut001 {
 		LocalDateTime momento2 = LocalDateTime.parse("18/10/2023 08:42:31.580", formatador);
 		        
 		        
-		System.out.println(momento1.format(formatador));
-		System.out.println(momento2.format(formatador));
+		System.out.println(formatador.format(momento1));
+		System.out.println(formatador.format(momento2));
 		System.out.println("*********************");
         
 		// alterando hora e dia
@@ -31,8 +31,8 @@ public class Tut001 {
 		momento2 = momento2.withMonth(3);
 		momento2 = momento2.withYear(2025);
 		
-		System.out.println(momento1.format(formatador));
-		System.out.println(momento2.format(formatador));
+		System.out.println(formatador.format(momento1));
+		System.out.println(formatador.format(momento2));
 		
         
 		System.out.println("--------------------------");
