@@ -14,23 +14,23 @@ public class Tut001 {
 		long startTime = System.nanoTime();
 
 		// formatador ano/mes/dia hora:minuto:segundo:milisegundos
-		DateTimeFormatter formatador = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss.SSS");
-        
-        LocalDateTime momento1 = LocalDateTime.parse("2023/10/16 12:23:05.200", formatador);
+		DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS");
+				        
+		LocalDateTime momento1 = LocalDateTime.parse("16/10/2023 12:23:05.200", formatador);
 
 		System.out.println(momento1);
-                
+				                
 		// +2 dias
-        System.out.println(momento1.plusDays(2));
-        
-        // +3 meses
-        System.out.println(momento1.plusMonths(3));
-		
-        // +5 anos
-        System.out.println(momento1.plusYears(5));
-		
-        // +2 semanas
-        System.out.println(momento1.plusWeeks(2));
+		System.out.println(momento1.plusDays(2));
+				        
+		// +3 meses
+		System.out.println(momento1.plusMonths(3));
+						
+		// +5 anos
+		System.out.println(momento1.plusYears(5));
+						
+		// +2 semanas
+		System.out.println(momento1.plusWeeks(2));
 		
         
 		System.out.println("--------------------------");
