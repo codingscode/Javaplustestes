@@ -15,7 +15,7 @@ public class Tut001 {
 		
 		// converter um valor local para o utc
 		
-		// formatador ano/mes/dia hora:minuto:segundo:nanosegundos
+		// formatador dia/mes/ano hora:minuto:segundo:nanosegundos
 		DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS").withZone(ZoneOffset.UTC);
 
 		LocalDateTime local = LocalDateTime.parse("16/10/2023 12:23:05.200", formatador);
