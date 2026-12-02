@@ -1,42 +1,34 @@
 
 package programa;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.Arrays;
 
 public class Tut001 {
 	
-	static String imprimir(List<Produto> ps) {
-		StringBuilder sb = new StringBuilder();
-		
-		for(Produto cada : ps) {
-			sb.append(cada);
-			sb.append("\n");
+	static void modificar(int[] lista) {
+		for(int i=0; i<lista.length;i++) {
+			if(lista[i] % 2 == 0){
+				lista[i] += 2;
+			}
 		}
-		return sb.toString();
 	}
 
 	public static void main(String[] args) {
 		long startTime = System.nanoTime();
 		
-		//
-		List<Produto> produtos = new ArrayList<>();
+		//6
+		StringBuilder sb = new StringBuilder();
+				
+		int[] numeros = {9, 3, 2, 8, 5};
 		
-		produtos.add(new Produto("Pendrive", 21.00, 50));
-		produtos.add(new Produto("Teclado", 32.00, 40));
-		produtos.add(new Produto("Hub USB", 25.00, 14));
-		produtos.add(new Produto("Mouse", 18.00, 80));
+		sb.append(Arrays.toString(numeros));
+		sb.append("\n");
 		
-        System.out.println(imprimir(produtos));
-        
-        // ordenar preco decrescente
-        Collections.sort(produtos);
-        
-        System.out.println(imprimir(produtos));
-
+		modificar(numeros);
+			
+		sb.append(Arrays.toString(numeros));
 		
-		
+		System.out.println(sb.toString());
 
 		System.out.println("--------------------------");
 		// Your code here
@@ -51,18 +43,10 @@ public class Tut001 {
 }
 
 /*
-
-
-
-
-
-
-
-
-
-
-
-
+[9, 3, 2, 8, 5]
+[9, 3, 4, 10, 5]
+--------------------------
+tempo execução em ns: 451744
 
 
 
