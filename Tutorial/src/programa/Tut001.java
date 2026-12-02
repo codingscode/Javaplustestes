@@ -100,16 +100,13 @@ public class Tut001 {
 		long startTime = System.nanoTime();
 		
 		//5
-		//StringBuilder sb = new StringBuilder();
 				
 		int numero = 54;
-
-		//System.out.println(Arrays.toString(divisores(numero)));
 		
-		//System.out.println(e_primo(2));
+		System.out.println(numero);
 		
-		//System.out.println(Arrays.toString(primos(numero)));
-
+		System.out.println("primos e seus expoentes:");
+		
 		int[] primos1 = primos(numero);
 		
 		HashMap<Integer, Integer> priexps = new HashMap<>();
@@ -119,8 +116,6 @@ public class Tut001 {
 		}
 		
 		System.out.println(priexps);
-		
-		
 		
 		
 		System.out.println("--------------------------");
@@ -136,9 +131,11 @@ public class Tut001 {
 }
 
 /*
+54
+primos e seus expoentes:
 {2=1, 3=3}
 --------------------------
-tempo execução em ns: 440956
+tempo execução em ns: 519738
 
 
 
