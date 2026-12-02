@@ -1,53 +1,31 @@
 
 package programa;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Tut001 {
 	
 	
-	public static int[] divisores(int n) {
-		int tam = 0;
+	public static ArrayList<Integer> divisores(Integer n) {
+		ArrayList<Integer> divs = new ArrayList<>();
+        
 		if(n % 2 == 0 && n % 3 == 0){
-			for(int i=1; i<=n/3;i++) {
-				if(n%i==0) {
-					tam += 1;
-				}
-			}
-			tam += 2;
-		}
-		else {
-			for(int i=1; i<=n/2;i++) {
-				if(n%i==0) {
-					tam += 1;
-				}
-			}
-			tam += 1;
-		}
-		int[] divs = new int[tam];
-		int index = 0;
-		if(n % 2 == 0 && n % 3 == 0){
-			divs[0] = n;
-			divs[1] = n/2;
-			divs[2] = n/3;
-			index += 3;
+			divs.add(n);
+			divs.add(n/2);
+			divs.add(n/3);
 			
 			for(int i=1;i<n/3;i++) {
 				if(n%i==0){
-					divs[index] = i;
-					index += 1;
+					divs.add(i);
 				}
 			}
-			
 			return divs;
 		}
-		divs[0] = n;
-		index += 1;
-			
+		divs.add(n);
 		for(int i=1;i<=n/2;i++) {
 			if(n%i==0){
-				divs[index] = i;
-				index += 1;
+				divs.add(i);
 			}
 		}
 		return divs;
@@ -66,22 +44,14 @@ public class Tut001 {
 		return true;
 	}
 	
-	public static int[] primos(int n) {
-		int tam = 0;
-		int[] divs = divisores(n);
+	public static ArrayList<Integer> primos(Integer n) {
+		ArrayList<Integer> prms = new ArrayList<>(); 
+		
+		ArrayList<Integer> divs = divisores(n);
 		
 		for(int cada : divs) {
 			if(e_primo(cada)) {
-				tam += 1;
-			}
-		}
-		
-		int[] prms = new int[tam];
-		int index = 0;
-		for(int cada : divs) {
-			if(e_primo(cada)) {
-				prms[index] = cada;
-				index += 1;
+				prms.add(cada);
 			}
 		}
 		return prms;
@@ -101,14 +71,14 @@ public class Tut001 {
 		
 		//5
 				
-		int numero = 54;
+		Integer numero = 54;
 		
 		System.out.println(numero);
 		
 		System.out.println("primos e seus expoentes:");
 		
-		int[] primos1 = primos(numero);
-		
+		ArrayList<Integer> primos1 = primos(numero);
+
 		HashMap<Integer, Integer> priexps = new HashMap<>();
 		
 		for (int cada : primos1) {
@@ -135,7 +105,7 @@ public class Tut001 {
 primos e seus expoentes:
 {2=1, 3=3}
 --------------------------
-tempo execução em ns: 519738
+tempo execução em ns: 598586
 
 
 
