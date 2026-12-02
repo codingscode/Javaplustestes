@@ -25,7 +25,6 @@ public class Tut001 {
 			tam += 1;
 		}
 		int[] divs = new int[tam];
-		int x = 1;
 		int index = 0;
 		if(n % 2 == 0 && n % 3 == 0){
 			divs[0] = n;
@@ -33,31 +32,61 @@ public class Tut001 {
 			divs[2] = n/3;
 			index += 3;
 			
-			while(index<tam) {
-				if(n%x==0) {
-					divs[index] = x;
+			for(int i=1;i<n/3;i++) {
+				if(n%i==0){
+					divs[index] = i;
 					index += 1;
 				}
-				x +=1;
 			}
+			
 			return divs;
 		}
-		else {
-			divs[0] = n;
-			divs[1] = n/2;
-			index += 2;
+		divs[0] = n;
+		index += 1;
 			
-			while(index<tam) {
-				if(n%x==0) {
-					divs[index] = x;
-					index += 1;
-				}
-				x +=1;
+		for(int i=1;i<=n/2;i++) {
+			if(n%i==0){
+				divs[index] = i;
+				index += 1;
 			}
 		}
 		return divs;
 	}
 	
+	static boolean e_primo(int n) {
+		int cont = 0;
+		if(n == 1) return false;
+		
+		for(int i=1;i<=n/2;i++) {
+			if(n%i==0){
+				cont += 1;
+			}
+			if(cont > 1) return false; 
+		}
+		return true;
+	}
+	
+	static int[] primos(int n) {
+		int tam = 0;
+		int[] divs = divisores(n);
+		
+		for(int cada : divs) {
+			if(e_primo(cada)) {
+				tam += 1;
+			}
+		}
+		
+		int[] prms = new int[tam];
+		int index = 0;
+		for(int cada : divs) {
+			if(e_primo(cada)) {
+				prms[index] = cada;
+				index += 1;
+			}
+		}
+		
+		return prms;
+	}
 
 	public static void main(String[] args) {
 		long startTime = System.nanoTime();
@@ -65,9 +94,13 @@ public class Tut001 {
 		//5
 		StringBuilder sb = new StringBuilder();
 				
-		int numero = 16;
+		int numero = 7;
 
-		System.out.println(Arrays.toString(divisores(numero)));
+		//System.out.println(Arrays.toString(divisores(numero)));
+		
+		//System.out.println(e_primo(2));
+		
+		//System.out.println(Arrays.toString(primos(9)));
 
 		System.out.println("--------------------------");
 		// Your code here
@@ -82,14 +115,9 @@ public class Tut001 {
 }
 
 /*
-6
---------------------------
-tempo execução em ns: 394493
 
 
 
-
-18,9,6,3,2,1
 
 
 
