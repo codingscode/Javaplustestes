@@ -5,30 +5,69 @@ import java.util.Arrays;
 
 public class Tut001 {
 	
-	static void modificar(int[] lista) {
-		for(int i=0; i<lista.length;i++) {
-			if(lista[i] % 2 == 0){
-				lista[i] += 2;
+	
+	static int[] divisores(int n) {
+		int tam = 0;
+		if(n % 2 == 0 && n % 3 == 0){
+			for(int i=1; i<=n/3;i++) {
+				if(n%i==0) {
+					tam += 1;
+				}
+			}
+			tam += 2;
+		}
+		else {
+			for(int i=1; i<=n/2;i++) {
+				if(n%i==0) {
+					tam += 1;
+				}
+			}
+			tam += 1;
+		}
+		int[] divs = new int[tam];
+		int x = 1;
+		int index = 0;
+		if(n % 2 == 0 && n % 3 == 0){
+			divs[0] = n;
+			divs[1] = n/2;
+			divs[2] = n/3;
+			index += 3;
+			
+			while(index<tam) {
+				if(n%x==0) {
+					divs[index] = x;
+					index += 1;
+				}
+				x +=1;
+			}
+			return divs;
+		}
+		else {
+			divs[0] = n;
+			divs[1] = n/2;
+			index += 2;
+			
+			while(index<tam) {
+				if(n%x==0) {
+					divs[index] = x;
+					index += 1;
+				}
+				x +=1;
 			}
 		}
+		return divs;
 	}
+	
 
 	public static void main(String[] args) {
 		long startTime = System.nanoTime();
 		
-		//6
+		//5
 		StringBuilder sb = new StringBuilder();
 				
-		int[] numeros = {9, 3, 2, 8, 5};
-		
-		sb.append(Arrays.toString(numeros));
-		sb.append("\n");
-		
-		modificar(numeros);
-			
-		sb.append(Arrays.toString(numeros));
-		
-		System.out.println(sb.toString());
+		int numero = 16;
+
+		System.out.println(Arrays.toString(divisores(numero)));
 
 		System.out.println("--------------------------");
 		// Your code here
@@ -43,11 +82,14 @@ public class Tut001 {
 }
 
 /*
-[9, 3, 2, 8, 5]
-[9, 3, 4, 10, 5]
+6
 --------------------------
-tempo execução em ns: 451744
+tempo execução em ns: 394493
 
+
+
+
+18,9,6,3,2,1
 
 
 
