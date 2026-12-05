@@ -1,32 +1,43 @@
 
 package programa;
 
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-
 
 public class Tut001 {
 
 	public static void main(String[] args) {
 		long startTime = System.nanoTime();
-		
-		// formatador dia/mes/ano hora:minuto:segundo:nanosegundos
-        //DateTimeFormatter formatadorGmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS").withZone(ZoneOffset.UTC);
-        //DateTimeFormatter formatadorLocal = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS").withZone(ZoneId.systemDefault());
+
         
-		//DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS");
+		// formatador ano/mes/dia hora:minuto:segundo:milisegundos
+		DateTimeFormatter formatador = 
+				DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm:ss.SSS");
+        
+        LocalDateTime momento1 = 
+        		LocalDateTime.parse("2023/10/16 12:23:05.200", formatador);
+
+        //LocalDateTime momento2 = LocalDateTime.parse("2023/10/17 17:42:37.543", formatador);
+        
+        //Duration diferenca = Duration.between(momento1, momento2);
 		
-		// ISO 8601
-		// Data e hora com fuso horário (ZonedDateTime)
-		ZonedDateTime naZona = 
-				ZonedDateTime.now(ZoneId.of("America/Fortaleza"));
+
+		System.out.println(momento1);
+		//System.out.println(momento2);
+                
+		// -4 horas
+        System.out.println(momento1.minusHours(4));
+        
+        // -23 minutos
+        System.out.println(momento1.minusMinutes(23));
 		
-		String isoComZona = 
-				naZona.format(DateTimeFormatter.ISO_ZONED_DATE_TIME);		
+        // -34 segundos
+        System.out.println(momento1.minusSeconds(34));
 		
-        System.out.println(naZona);
-        System.out.println(isoComZona);							
+        // -800 nanosegundos
+        System.out.println(momento1.minusNanos(800));				
+		
+				
 		
 		
 		System.out.println("--------------------------");
@@ -42,10 +53,19 @@ public class Tut001 {
 }
 
 /*
-2026-12-03T22:45:48.990208504-03:00[America/Fortaleza]
-2026-12-03T22:45:48.990208504-03:00[America/Fortaleza]
+2023-10-16T12:23:05.200
+2023-10-16T08:23:05.200
+2023-10-16T12:00:05.200
+2023-10-16T12:22:31.200
+2023-10-16T12:23:05.199999200
 --------------------------
-tempo execução em ns: 34128211
+tempo execução em ns: 17132046
+
+
+
+
+
+
 
 
 
