@@ -32,7 +32,7 @@ public class Tut001 {
 		
 		//  Assumindo que o LocalDateTime já está em UTC
 		LocalDateTime b1 = LocalDateTime.parse("12/08/2022 14:52:13.567", formatador2);
-		Instant c1 = b.toInstant(ZoneOffset.UTC);
+		Instant c1 = b1.toInstant(ZoneOffset.UTC);
 		
 		System.out.println(b1);
 		System.out.println(c1);

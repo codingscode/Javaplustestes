@@ -17,21 +17,27 @@ public class Tut001 {
 		DateTimeFormatter formatador = 
 				DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS").withZone(ZoneOffset.UTC);
 
+		DateTimeFormatter formatador2 = 
+				DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS");//.withZone(ZoneOffset.UTC);
+
 				
-		LocalDateTime b = LocalDateTime.now();
-		Instant c = b.atZone(ZoneId.systemDefault()).toInstant();
+		//  Usando um fuso horário específico (Recomendado)
+		LocalDateTime b = 
+				LocalDateTime.parse("12/08/2022 14:52:13.567", formatador);
+		Instant c = b.atZone(ZoneId.of("America/Sao_Paulo")).toInstant();
 
 		System.out.println(b);
 		System.out.println(c);
 		
 		System.out.println("*********************");
 		
-		LocalDateTime algo = 
-				LocalDateTime.parse("12/08/2022 14:52:13.345", formatador);
-		Instant convertido = algo.atZone(ZoneId.systemDefault()).toInstant();
+		//  Assumindo que o LocalDateTime já está em UTC
+		LocalDateTime b1 = 
+				LocalDateTime.parse("12/08/2022 14:52:13.567", formatador2);
+		Instant c1 = b1.toInstant(ZoneOffset.UTC);
 		
-		System.out.println(algo);
-		System.out.println(convertido);		
+		System.out.println(b1);
+		System.out.println(c1);
 		
 		
 		System.out.println("--------------------------");
@@ -47,13 +53,15 @@ public class Tut001 {
 }
 
 /*
-2026-12-09T19:45:38.285816480
-2026-12-09T22:45:38.285816480Z
+2022-08-12T14:52:13.567
+2022-08-12T17:52:13.567Z
 *********************
-2022-08-12T14:52:13.345
-2022-08-12T17:52:13.345Z
+2022-08-12T14:52:13.567
+2022-08-12T14:52:13.567Z
 --------------------------
-tempo execução em ns: 43383007
+tempo execução em ns: 35690413
+
+
 
 
 
