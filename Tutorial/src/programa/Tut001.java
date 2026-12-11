@@ -17,12 +17,14 @@ public class Tut001 {
         Instant instant = Instant.parse("2026-11-26T22:42:00Z");
 
         // Formato ISO-8601 com offset explícito (ex: -03:00)
-        OffsetDateTime odt = OffsetDateTime.parse("2026-11-26T22:42:00-03:00");
-        Instant instantFromOffset = odt.toInstant();        
+        OffsetDateTime odt = 
+        		OffsetDateTime.parse("2026-11-26T22:42:00-03:00");
+        
+        Instant instanteDeOffset = odt.toInstant();        
 		
         
         System.out.println(odt);
-        System.out.println(instantFromOffset);
+        System.out.println(instanteDeOffset);
 				
 
 		
