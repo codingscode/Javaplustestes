@@ -1,8 +1,10 @@
 
 package programa;
 
-import java.time.Instant;
-import java.time.OffsetDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+
 
 public class Tut001 {
 	
@@ -10,24 +12,23 @@ public class Tut001 {
 		long startTime = System.nanoTime();
 		
 		
-		// Converter string para UTC
-
-		// formatador ano/mes/dia hora:minuto:segundo:nanosegundos
-		// Formato ISO-8601 com 'Z' (UTC)
-        Instant instant = Instant.parse("2026-11-26T22:42:00Z");
-
-        // Formato ISO-8601 com offset explícito (ex: -03:00)
-        OffsetDateTime odt = 
-        		OffsetDateTime.parse("2026-11-26T22:42:00-03:00");
+		// formatador dia/mes/ano hora:minuto:segundo:nanosegundos
+        //DateTimeFormatter formatadorGmt = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS").withZone(ZoneOffset.UTC);
+        //DateTimeFormatter formatadorLocal = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS").withZone(ZoneId.systemDefault());
         
-        Instant instanteDeOffset = odt.toInstant();        
 		
-        
-        System.out.println(odt);
-        System.out.println(instanteDeOffset);
-				
+		ZonedDateTime gmt = ZonedDateTime.now(ZoneId.of("GMT"));
+        ZonedDateTime gmtMenos3 = ZonedDateTime.now(ZoneId.of("GMT-3"));
 
-		
+        DateTimeFormatter formatador = 
+        		DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss.SSS");
+
+        System.out.println("GMT:");
+        System.out.println(formatador.format(gmt));
+        
+        System.out.println("GMT-3:");
+        System.out.println(formatador.format(gmtMenos3));
+
 		
 		System.out.println("--------------------------");
 		// Your code here
@@ -42,11 +43,12 @@ public class Tut001 {
 }
 
 /*
-2026-11-26T22:42-03:00
-2026-11-27T01:42:00Z
+GMT:
+11/12/2026 01:54:42.403
+GMT-3:
+10/12/2026 22:54:42.403
 --------------------------
-tempo execução em ns: 26837867
-
+tempo execução em ns: 14733392
 
 
 
