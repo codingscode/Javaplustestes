@@ -1,8 +1,8 @@
 
 package programa;
 
-
-
+import java.time.OffsetDateTime;
+import java.time.format.DateTimeFormatter;
 
 
 public class Tut001 {
@@ -11,14 +11,18 @@ public class Tut001 {
 		long startTime = System.nanoTime();
 		
 		
-		int a = 4;
-		int b = a;
+		// ISO 8601
+		// Data e hora com deslocamento (OffsetDateTime)
+		OffsetDateTime comOffset = OffsetDateTime.now();
 		
-		a = 2;
+		String formatado = comOffset.format(DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+
+		OffsetDateTime lido = OffsetDateTime.parse("2026-11-27T23:31:00-03:00");
 		
 		
-		System.out.println(a);
-		System.out.println(b);
+        System.out.println(comOffset);
+        System.out.println(formatado);
+        System.out.println(lido);		
 
 		
 		
@@ -36,10 +40,12 @@ public class Tut001 {
 }
 
 /*
-2
-4
+2026-12-16T23:43:48.069488968-03:00
+2026-12-16T23:43:48.069488968-03:00
+2026-11-27T23:31-03:00
 --------------------------
-tempo execução em ns: 253343
+tempo execução em ns: 44656886
+
 
 
 
